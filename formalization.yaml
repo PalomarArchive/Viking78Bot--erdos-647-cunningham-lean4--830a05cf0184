@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 647: 360-Divisibility and Simultaneous Cunningham Prime-Quadruple Restriction"
+  description: >-
+    Complete sorry-free Lean 4 formalization proving that every integer n > 24 satisfying the
+    Erdős Problem 647 condition max_{m < n}(m + τ(m)) ≤ n + 2 is divisible by 360 (in particular
+    6 ∣ n) and forces the four integers (n - 12)/12, (n - 6)/6, (n - 4)/4, and (n - 2)/2 to be
+    simultaneously prime.
+  authors:
+    - "Dmitriy Shultsev"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Dmitriy Shultsev"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N05"]
+
+sources:
+  - title: "Erdős Problem #647"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "curator"
+    id: "https://www.erdosproblems.com/647"
+    type: "web post"
+    location: "https://www.erdosproblems.com/647"
+    relationship: "independently-proves"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/10059"
+    relationship: "adapts"
+    note: "Exact statement match for erdos_647.variants.six_dvd and erdos_647.variants.three_sixty_dvd_and_prime_quadruple."
+
+status:
+  scope: >-
+    Proves the unconditional structural restriction 360 ∣ n and simultaneous primality of the
+    four integers (n - 12)/12, (n - 6)/6, (n - 4)/4, and (n - 2)/2 for every solution n > 24 of
+    max_{m < n}(m + τ(m)) ≤ n + 2. Whether any such n > 24 exists remains open and is not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 proof engineering verified with Lake and Comparator"
+      cost:
+        wall_time: "1 hour"
+        spend_usd: "subscription-based"
+        hardware: "Linux workstation"
+      prompting_notes: "Successive divisor-count templates at multiples of n/d and coprime factorization exclusions"
+  spend_usd: "subscription-based"
+  notes: "Elementary divisor-template lower bounds and finite residue checks verified kernel-clean in Lean 4."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Dmitriy Shultsev"
+  notes: "Audited Challenge.lean against google-deepmind/formal-conjectures FormalConjectures/ErdosProblems/647.lean (PR #10059) with zero sorry."
+
+alignment:
+  namespace: "Erdos647"
+  statements:
+    - source: "Erdős Problem 647 structural 6-divisibility restriction"
+      lean: "Erdos647.six_dvd"
+      module: "Erdos647Proofs.DivisibilityAndCunningham"
+      status: "proved"
+      note: "Exact match for FormalConjectures erdos_647.variants.six_dvd."
+    - source: "Erdős Problem 647 360-divisibility and 4-term Cunningham prime restriction"
+      lean: "Erdos647.three_sixty_dvd_and_prime_quadruple"
+      module: "Erdos647Proofs.DivisibilityAndCunningham"
+      status: "proved"
+      note: "Exact match for FormalConjectures erdos_647.variants.three_sixty_dvd_and_prime_quadruple."
+
+acknowledgements: "Mathlib community and Google DeepMind Formal Conjectures maintainers."

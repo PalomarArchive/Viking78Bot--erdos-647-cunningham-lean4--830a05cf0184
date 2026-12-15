@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "Erdos647.six_dvd",
+    "Erdos647.three_sixty_dvd_and_prime_quadruple"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
